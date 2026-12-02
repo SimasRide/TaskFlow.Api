@@ -1,5 +1,5 @@
 //Esta file pertence a Models, TaskItem.cs define as propriedas de uma tarefa
-
+using TaskFlow.Api.Enums;
 namespace TaskFlow.Api.Models;
 
 public class TaskItem //classe que representa cada tarefa
@@ -8,7 +8,7 @@ public class TaskItem //classe que representa cada tarefa
 
     public string Title { get; set; } = string.Empty;
     public string Description { get; set; } = string.Empty;
-    public int Priority { get; set; } = 1;
+    public TaskPriority Priority { get; set; } = TaskPriority.Low;
 
     public bool IsCompleted { get; set; } = false;
 

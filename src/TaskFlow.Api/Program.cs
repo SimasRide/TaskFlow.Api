@@ -1,7 +1,7 @@
 using TaskFlow.Api.Data;
 using Microsoft.EntityFrameworkCore;
 using TaskFlow.Api.Services;
-
+using System.Text.Json.Serialization;
 var builder = WebApplication.CreateBuilder(args);
 /*
 AddCors: ativa a configuração de CORS.
@@ -11,7 +11,16 @@ AllowAnyHeader: permite diferentes cabeçalhos HTTP.
 AllowAnyMethod: permite GET, POST, PUT e DELETE.
 UseCors: aplica a política aos pedidos recebidos.
 */ 
-builder.Services.AddControllers();
+
+builder.Services.AddControllers()
+    .AddJsonOptions(options =>
+    {
+        options.JsonSerializerOptions.Converters.Add(
+            new JsonStringEnumConverter()
+        );
+    });
+
+
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowAngular", policy =>
